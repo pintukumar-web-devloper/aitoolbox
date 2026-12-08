@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Aitoolbox provides useful free online tools for everyday tasks.">
+  <title>Aitoolbox - Free Online Tools</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
+    header{background:#fff;border-bottom:1px solid #e7ebf2;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+    .logo{font-size:25px;font-weight:800;color:#2563eb}
+    .logo span{color:#172033}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px}
+    .lang{background:#eef4ff;color:#2459bb;font-weight:700}
+    .hero{text-align:center;padding:65px 18px 40px}
+    .tag{display:inline-block;background:#e8f1ff;color:#2459bb;padding:7px 13px;border-radius:30px;font-size:13px;margin-bottom:18px}
+    h1{font-size:clamp(32px,6vw,48px);line-height:1.15;margin-bottom:15px}
+    .hero p{color:#657187;line-height:1.7;max-width:600px;margin:auto}
+    .search{display:block;width:min(600px,90%);margin:27px auto 0;padding:15px 17px;border:1px solid #dce3ed;border-radius:12px;background:#fff;outline:none}
+    main{max-width:1100px;margin:auto;padding:20px}
+    .section-title{font-size:23px;margin:20px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+    .card{background:#fff;border:1px solid #e7ebf2;border-radius:15px;padding:21px;transition:.2s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #1b376010}
+    .emoji{font-size:29px;margin-bottom:13px}
+    .card h3{font-size:17px;margin-bottom:8px}
+    .card p{font-size:13px;line-height:1.6;color:#718096;min-height:42px}
+    .open{margin-top:16px;background:#2563eb;color:white;font-weight:700;width:100%}
+    .tool-panel{display:none;background:#fff;border:1px solid #e7ebf2;border-radius:15px;padding:22px;margin:22px 0}
+    .tool-panel.active{display:block}
+    .tool-panel h2{margin-bottom:17px}
+    .tool-panel input,.tool-panel textarea{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:9px;margin:8px 0 13px;outline:none}
+    .action{background:#2563eb;color:white;margin:5px 0}
+    .result{background:#f0f6ff;padding:13px;border-radius:9px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
+    #qrResult img{max-width:220px;display:block;margin:15px auto}
+    .close{background:#eef1f6;color:#344054;float:right}
+    footer{text-align:center;color:#7b8798;padding:35px 15px;margin-top:35px;border-top:1px solid #e7ebf2;font-size:13px;line-height:1.8}
+    .empty{display:none;text-align:center;color:#718096;padding:25px}
+    @media(max-width:500px){header{padding:13px 4%}.logo{font-size:22px}.hero{padding-top:48px}main{padding:15px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px}.card p{font-size:12px}.card h3{font-size:15px}}
+    @media(max-width:350px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">AI<span>toolbox</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLanguage()">हिन्दी</button>
+</header>
+
+<section class="hero">
+  <span class="tag" id="tag">SIMPLE • USEFUL • FREE</span>
+  <h1 id="heading">Useful tools.<br>All in one place.</h1>
+  <p id="subheading">Simple online tools for everyday tasks. Use them directly in your browser.</p>
+  <input class="search" id="search" placeholder="Search tools..." oninput="searchTools()">
+</section>
+
+<main>
+  <h2 class="section-title" id="toolsTitle">Available Tools</h2>
+  <div class="grid" id="toolGrid">
+    <article class="card" data-name="qr code generator qr">
+      <div class="emoji">▦</div>
+      <h3 data-en="QR Code Generator" data-hi="QR कोड जनरेटर">QR Code Generator</h3>
+      <p data-en="Create a QR code from text or a website link." data-hi="टेक्स्ट या वेबसाइट लिंक से QR कोड बनाएँ।">Create a QR code from text or a website link.</p>
+      <button class="open" onclick="showTool('qr')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
+    </article>
+    <article class="card" data-name="age calculator date birthday">
+      <div class="emoji">🎂</div>
+      <h3 data-en="Age Calculator" data-hi="उम्र कैलकुलेटर">Age Calculator</h3>
+      <p data-en="Calculate your age from your date of birth." data-hi="जन्मतिथि से अपनी उम्र निकालें।">Calculate your age from your date of birth.</p>
+      <button class="open" onclick="showTool('age')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
+    </article>
+    <article class="card" data-name="percentage calculator percent">
+      <div class="emoji">％</div>
+      <h3 data-en="Percentage Calculator" data-hi="प्रतिशत कैलकुलेटर">Percentage Calculator</h3>
+      <p data-en="Calculate what percentage one number is of another." data-hi="एक संख्या का दूसरी संख्या में प्रतिशत निकालें।">Calculate what percentage one number is of another.</p>
+      <button class="open" onclick="showTool('percentage')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
+    </article>
+    <article class="card" data-name="word counter text words">
+      <div class="emoji">📝</div>
+      <h3 data-en="Word Counter" data-hi="शब्द गिनने का टूल">Word Counter</h3>
+      <p data-en="Count words and characters in your text." data-hi="अपने टेक्स्ट के शब्द और अक्षर गिनें।">Count words and characters in your text.</p>
+      <button class="open" onclick="showTool('words')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
+    </article>
+  </div>
+  <p class="empty" id="empty">No matching tools found.</p>
+
+  <section class="tool-panel" id="panel">
+    <button class="close" onclick="closeTool()">✕</button>
+    <div id="toolContent"></div>
+  </section>
+</main>
+
+<footer>
+  <strong>Aitoolbox</strong><br>
+  <span id="footerText">Useful online tools for everyday tasks.</span><br>
+  © <span id="year"></span> Aitoolbox. All rights reserved.
+</footer>
+
+<script>
+let hindi=false;
+const $=id=>document.getElementById(id);
+
+function toggleLanguage(){
+  hindi=!hindi;
+  document.documentElement.lang=hindi?'hi':'en';
+  $('langBtn').textContent=hindi?'English':'हिन्दी';
+  $('tag').textContent=hindi?'सरल • उपयोगी • मुफ्त':'SIMPLE • USEFUL • FREE';
+  $('heading').innerHTML=hindi?'उपयोगी टूल्स।<br>एक ही जगह।':'Useful tools.<br>All in one place.';
+  $('subheading').textContent=hindi?'रोजमर्रा के कामों के लिए सरल ऑनलाइन टूल। सीधे ब्राउज़र में इस्तेमाल करें।':'Simple online tools for everyday tasks. Use them directly in your browser.';
+  $('toolsTitle').textContent=hindi?'उपलब्ध टूल्स':'Available Tools';
+  $('search').placeholder=hindi?'टूल खोजें...':'Search tools...';
+  $('footerText').textContent=hindi?'रोजमर्रा के कामों के लिए उपयोगी ऑनलाइन टूल।':'Useful online tools for everyday tasks.';
+  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=hindi?el.dataset.hi:el.dataset.en);
+  searchTools();
+}
+function searchTools(){
+  let q=$('search').value.toLowerCase().trim(),count=0;
+  document.querySelectorAll('.card').forEach(card=>{
+    let visible=card.dataset.name.includes(q)||card.textContent.toLowerCase().includes(q);
+    card.style.display=visible?'':'none';
+    if(visible)count++;
+  });
+  $('empty').style.display=count?'none':'block';
+}
+function showTool(name){
+  const panel=$('panel'),content=$('toolContent');
+  panel.classList.add('active');
+  if(name==='qr'){
+    content.innerHTML=`<h2>${hindi?'QR कोड जनरेटर':'QR Code Generator'}</h2>
+    <label>${hindi?'टेक्स्ट या लिंक लिखें':'Enter text or a link'}</label>
+    <input id="qrInput" placeholder="https://example.com">
+    <button class="action" onclick="makeQR()">${hindi?'QR बनाएँ':'Generate QR'}</button>
+    <div id="qrResult" class="result" style="display:none"></div>`;
+  }else if(name==='age'){
+    content.innerHTML=`<h2>${hindi?'उम्र कैलकुलेटर':'Age Calculator'}</h2>
+    <label>${hindi?'अपनी जन्मतिथि चुनें':'Select your date of birth'}</label>
+    <input type="date" id="birthDate" max="${new Date().toISOString().split('T')[0]}">
+    <button class="action" onclick="calculateAge()">${hindi?'उम्र निकालें':'Calculate Age'}</button>
+    <div id="ageResult" class="result" style="display:none"></div>`;
+  }else if(name==='percentage'){
+    content.innerHTML=`<h2>${hindi?'प्रतिशत कैलकुलेटर':'Percentage Calculator'}</h2>
+    <label>${hindi?'प्राप्त संख्या':'Obtained number'}</label><input type="number" id="obtained" placeholder="e.g. 350">
+    <label>${hindi?'कुल संख्या':'Total number'}</label><input type="number" id="total" placeholder="e.g. 500">
+    <button class="action" onclick="calculatePercentage()">${hindi?'गणना करें':'Calculate'}</button>
+    <div id="percentResult" class="result" style="display:none"></div>`;
+  }else if(name==='words'){
+    content.innerHTML=`<h2>${hindi?'शब्द गिनने का टूल':'Word Counter'}</h2>
+    <textarea id="wordText" rows="6" placeholder="${hindi?'अपना टेक्स्ट यहाँ लिखें...':'Type or paste your text here...'}" oninput="countWords()"></textarea>
+    <div id="wordResult" class="result">${hindi?'शब्द: 0 | अक्षर: 0':'Words: 0 | Characters: 0'}</div>`;
+  }
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeTool(){$('panel').classList.remove('active')}
+function makeQR(){
+  let value=$('qrInput').value.trim();
+  if(!value){alert(hindi?'पहले टेक्स्ट या लिंक लिखें।':'Please enter text or a link.');return}
+  let result=$('qrResult');
+  result.style.display='block';
+  result.innerHTML=hindi?'QR कोड तैयार किया जा रहा है...':'Generating QR code...';
+  let img=new Image();
+  img.alt='Generated QR Code';
+  img.onload=()=>{result.innerHTML='';result.appendChild(img)};
+  img.onerror=()=>{result.textContent=hindi?'QR सेवा अभी उपलब्ध नहीं है।':'QR service is currently unavailable.'};
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(value);
+}
+function calculateAge(){
+  let value=$('birthDate').value;
+  if(!value){alert(hindi?'जन्मतिथि चुनें।':'Please select your date of birth.');return}
+  let birth=new Date(value+'T00:00:00'),today=new Date();
+  if(birth>today){alert(hindi?'जन्मतिथि भविष्य की नहीं हो सकती।':'Date cannot be in the future.');return}
+  let years=today.getFullYear()-birth.getFullYear();
+  let months=today.getMonth()-birth.getMonth();
+  let days=today.getDate()-birth.getDate();
+  if(days<0){months--;days+=new Date(today.getFullYear(),today.getMonth(),0).getDate()}
+  if(months<0){years--;months+=12}
+  $('ageResult').style.display='block';
+  $('ageResult').textContent=hindi?`आपकी उम्र: ${years} साल, ${months} महीने और ${days} दिन`:`Your age: ${years} years, ${months} months and ${days} days`;
+}
+function calculatePercentage(){
+  let a=Number($('obtained').value),b=Number($('total').value);
+  if($('obtained').value===''||$('total').value===''||b<=0||a<0){alert(hindi?'कृपया सही संख्याएँ भरें।':'Please enter valid numbers.');return}
+  $('percentResult').style.display='block';
+  $('percentResult').textContent=(a/b*100).toFixed(2)+'%';
+}
+function countWords(){
+  let t=$('wordText').value.trim();
+  let words=t?t.split(/\s+/).length:0;
+  let chars=$('wordText').value.length;
+  $('wordResult').textContent=hindi?`शब्द: ${words} | अक्षर: ${chars}`:`Words: ${words} | Characters: ${chars}`;
+}
+$('year').textContent=new Date().getFullYear();
+</script>
+</body>
+  </html>
+  
