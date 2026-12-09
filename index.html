@@ -1,231 +1,446 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="Aitoolbox - Free online tools for everyday tasks.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aitoolbox provides free online calculators, text tools and image tools.">
 <title>Aitoolbox - Free Online Tools</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f9fc;color:#172033}
-header{background:#fff;border-bottom:1px solid #e5eaf1;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:800;color:#2563eb}
-.logo span{color:#172033}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px}
-.lang{background:#eaf1ff;color:#2459bb;font-weight:bold}
-.hero{text-align:center;padding:55px 16px 35px}
-.tag{display:inline-block;background:#e8f1ff;color:#2459bb;padding:7px 13px;border-radius:30px;font-size:12px;margin-bottom:17px}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.2;margin-bottom:14px}
-.hero p{color:#657187;line-height:1.6;max-width:580px;margin:auto}
-.search{width:min(600px,92%);padding:15px;margin-top:25px;border:1px solid #dce3ed;border-radius:12px;background:white;outline:none}
-main{max-width:1100px;margin:auto;padding:18px}
-.section-title{font-size:23px;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;border:1px solid #e5eaf1;border-radius:15px;padding:20px;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #1b376010}
-.emoji{font-size:28px;margin-bottom:12px}
-.card h3{font-size:17px;margin-bottom:8px}
-.card p{font-size:13px;color:#718096;line-height:1.6;min-height:40px}
-.open,.action{background:#2563eb;color:white;font-weight:bold}
-.open{width:100%;margin-top:15px}
-.panel{display:none;background:white;border:1px solid #e5eaf1;border-radius:15px;padding:22px;margin:22px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202938}
+header{background:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#2563eb;text-decoration:none}
+.header-btn{border:0;background:#2563eb;color:white;padding:10px 16px;border-radius:8px;cursor:pointer}
+.hero{text-align:center;padding:45px 15px 25px}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#64748b}
+.search{width:90%;max-width:550px;padding:14px;border:1px solid #dbe1eb;border-radius:10px;font-size:16px;margin-top:15px}
+.ad{max-width:1000px;margin:20px auto;background:#fff;border:1px dashed #cbd5e1;color:#94a3b8;text-align:center;padding:20px;border-radius:10px}
+.container{max-width:1100px;margin:25px auto;padding:0 15px}
+.section-title{margin:30px 0 15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tool-card{background:white;padding:20px;border:1px solid #e5e7eb;border-radius:13px;cursor:pointer;transition:.2s}
+.tool-card:hover{border-color:#2563eb;transform:translateY(-2px)}
+.tool-card h3{margin:0 0 8px}
+.tool-card p{color:#64748b;font-size:14px;margin:0}
+.panel{display:none;background:white;padding:24px;border-radius:14px;margin:25px 0;border:1px solid #e5e7eb}
 .panel.active{display:block}
-.panel h2{margin-bottom:16px}
-.panel input,.panel textarea,.panel select{display:block;width:100%;padding:12px;border:1px solid #dce3ed;border-radius:9px;margin:8px 0 14px;background:white}
-.panel label{font-size:14px;font-weight:600}
-.result{background:#f0f6ff;padding:14px;border-radius:9px;margin-top:13px;line-height:1.6;overflow-wrap:anywhere}
-.close{float:right;background:#eef1f6;color:#344054}
-.action{margin:4px 0}
-.ad-slot{margin:25px auto;padding:18px;max-width:750px;min-height:75px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center;color:#8792a3;font-size:12px;background:#fff}
-footer{text-align:center;color:#718096;padding:30px 15px;margin-top:30px;border-top:1px solid #e5eaf1;font-size:13px;line-height:2}
-.empty{text-align:center;padding:20px;color:#718096;display:none}
-.small{font-size:12px;color:#718096}
-@media(max-width:500px){header{padding:13px 4%}.logo{font-size:22px}.hero{padding-top:42px}main{padding:13px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.card h3{font-size:15px}.card p{font-size:12px}.open{font-size:13px;padding:10px 5px}}
-@media(max-width:350px){.grid{grid-template-columns:1fr}}
+.panel h2{margin-top:0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:8px 0 15px;font-size:15px;background:white}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.btn{background:#2563eb;color:white;border:0;padding:12px 19px;border-radius:8px;cursor:pointer;margin:5px 5px 5px 0;font-size:14px}
+.btn.secondary{background:#475569}
+.result{background:#eff6ff;padding:15px;border-radius:9px;margin-top:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.close{float:right;background:#e2e8f0;color:#334155}
+footer{margin-top:50px;background:#172033;color:white;text-align:center;padding:35px 15px}
+footer a{color:#dbeafe;text-decoration:none;margin:8px;display:inline-block}
+footer p{color:#cbd5e1;font-size:13px}
+.hidden{display:none}
+@media(max-width:600px){.hero h1{font-size:28px}.panel{padding:17px}}
 </style>
 </head>
+
 <body>
+
 <header>
- <div class="logo">AI<span>toolbox</span></div>
- <button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button>
+<a class="logo" href="index.html">Aitoolbox</a>
+<button class="header-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
 </header>
 
 <section class="hero">
- <span class="tag" id="tag">SIMPLE • USEFUL • FREE</span>
- <h1 id="heading">Useful tools.<br>All in one place.</h1>
- <p id="subtitle">Free and simple online tools for everyday tasks. No account required.</p>
- <input class="search" id="search" placeholder="Search tools..." oninput="searchTools()">
+<h1>All Your Useful Tools in One Place</h1>
+<p>Free online calculators, text tools and image tools.</p>
+<input class="search" id="search" placeholder="Search a tool..." oninput="searchTools()">
 </section>
 
-<main>
- <div class="ad-slot">Advertisement space · Ads are not active</div>
- <h2 class="section-title" id="toolsTitle">Available Tools (8)</h2>
- <div class="grid" id="grid">
-  <article class="card" data-key="age birthday date">
-   <div class="emoji">🎂</div><h3 data-en="Age Calculator" data-hi="उम्र कैलकुलेटर">Age Calculator</h3>
-   <p data-en="Calculate your age from your date of birth." data-hi="जन्मतिथि से अपनी उम्र निकालें।">Calculate your age from your date of birth.</p>
-   <button class="open" onclick="openTool('age')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="percentage percent marks">
-   <div class="emoji">％</div><h3 data-en="Percentage Calculator" data-hi="प्रतिशत कैलकुलेटर">Percentage Calculator</h3>
-   <p data-en="Calculate percentages easily." data-hi="आसानी से प्रतिशत निकालें।">Calculate percentages easily.</p>
-   <button class="open" onclick="openTool('percent')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="gst tax">
-   <div class="emoji">🧾</div><h3 data-en="GST Calculator" data-hi="GST कैलकुलेटर">GST Calculator</h3>
-   <p data-en="Calculate GST amount and total price." data-hi="GST और कुल कीमत निकालें।">Calculate GST amount and total price.</p>
-   <button class="open" onclick="openTool('gst')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="emi loan interest">
-   <div class="emoji">🏦</div><h3 data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</h3>
-   <p data-en="Estimate monthly loan payments." data-hi="मासिक लोन किस्त का अनुमान लगाएँ।">Estimate monthly loan payments.</p>
-   <button class="open" onclick="openTool('emi')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="word counter text character">
-   <div class="emoji">📝</div><h3 data-en="Word Counter" data-hi="शब्द गिनने का टूल">Word Counter</h3>
-   <p data-en="Count words, characters and spaces." data-hi="शब्द, अक्षर और स्पेस गिनें।">Count words, characters and spaces.</p>
-   <button class="open" onclick="openTool('words')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="case converter uppercase lowercase text">
-   <div class="emoji">🔠</div><h3 data-en="Case Converter" data-hi="टेक्स्ट केस कन्वर्टर">Case Converter</h3>
-   <p data-en="Convert text to uppercase or lowercase." data-hi="टेक्स्ट को बड़े या छोटे अक्षरों में बदलें।">Convert text to uppercase or lowercase.</p>
-   <button class="open" onclick="openTool('case')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="image compressor photo size">
-   <div class="emoji">🖼️</div><h3 data-en="Image Compressor" data-hi="इमेज कंप्रेसर">Image Compressor</h3>
-   <p data-en="Reduce image file size in your browser." data-hi="ब्राउज़र में फोटो का आकार कम करें।">Reduce image file size in your browser.</p>
-   <button class="open" onclick="openTool('compress')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
-  <article class="card" data-key="image resizer resize photo">
-   <div class="emoji">📐</div><h3 data-en="Image Resizer" data-hi="इमेज रिसाइज़र">Image Resizer</h3>
-   <p data-en="Resize an image to your chosen dimensions." data-hi="फोटो को अपनी पसंद के आकार में बदलें।">Resize an image to your chosen dimensions.</p>
-   <button class="open" onclick="openTool('resize')" data-en="Open Tool" data-hi="टूल खोलें">Open Tool</button>
-  </article>
- </div>
- <p class="empty" id="empty">No matching tools found.</p>
- <section class="panel" id="panel">
-  <button class="close" onclick="closeTool()">✕</button>
-  <div id="content"></div>
- </section>
- <div class="ad-slot">Advertisement space · Ads are not active</div>
+<div class="ad">Advertisement Space · Ads are not active</div>
+
+<main class="container">
+<h2 class="section-title">Available Tools (9)</h2>
+
+<div class="tools" id="toolList">
+
+<div class="tool-card" data-name="age calculator" onclick="openTool('age')">
+<h3>🎂 Age Calculator</h3><p>Calculate your age in years, months and days.</p>
+</div>
+
+<div class="tool-card" data-name="percentage calculator" onclick="openTool('percentage')">
+<h3>📊 Percentage Calculator</h3><p>Calculate percentages easily.</p>
+</div>
+
+<div class="tool-card" data-name="gst calculator" onclick="openTool('gst')">
+<h3>💰 GST Calculator</h3><p>Calculate GST amount and total price.</p>
+</div>
+
+<div class="tool-card" data-name="emi calculator" onclick="openTool('emi')">
+<h3>🏦 EMI Calculator</h3><p>Calculate monthly loan EMI.</p>
+</div>
+
+<div class="tool-card" data-name="word counter" onclick="openTool('word')">
+<h3>📝 Word Counter</h3><p>Count words, characters and spaces.</p>
+</div>
+
+<div class="tool-card" data-name="case converter" onclick="openTool('case')">
+<h3>🔠 Case Converter</h3><p>Convert text into different letter cases.</p>
+</div>
+
+<div class="tool-card" data-name="image compressor" onclick="openTool('compress')">
+<h3>🖼️ Image Compressor</h3><p>Reduce image file size in your browser.</p>
+</div>
+
+<div class="tool-card" data-name="image resizer" onclick="openTool('resize')">
+<h3>📐 Image Resizer</h3><p>Resize images using custom dimensions.</p>
+</div>
+
+<div class="tool-card" data-name="text repeater" onclick="openTool('repeat')">
+<h3>🔁 Text Repeater</h3><p>Repeat any text from 100 to 10,000 times.</p>
+</div>
+
+</div>
+
+<div class="ad">Advertisement Space · Ads are not active</div>
+
+<!-- AGE CALCULATOR -->
+<section class="panel" id="age">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Age Calculator</h2>
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<button class="btn" onclick="calcAge()">Calculate Age</button>
+<div class="result" id="ageResult">Your age will appear here.</div>
+</section>
+
+<!-- PERCENTAGE -->
+<section class="panel" id="percentage">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Percentage Calculator</h2>
+<label>Obtained Value</label><input type="number" id="obtained">
+<label>Total Value</label><input type="number" id="total">
+<button class="btn" onclick="calcPercentage()">Calculate</button>
+<div class="result" id="percentResult">Your result will appear here.</div>
+</section>
+
+<!-- GST -->
+<section class="panel" id="gst">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>GST Calculator</h2>
+<label>Amount (₹)</label><input type="number" id="gstAmount">
+<label>GST Rate</label>
+<select id="gstRate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+<button class="btn" onclick="calcGST()">Calculate GST</button>
+<div class="result" id="gstResult">Your result will appear here.</div>
+</section>
+
+<!-- EMI -->
+<section class="panel" id="emi">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>EMI Calculator</h2>
+<label>Loan Amount (₹)</label><input type="number" id="loan">
+<label>Annual Interest Rate (%)</label><input type="number" id="interest" step="any">
+<label>Loan Period (Years)</label><input type="number" id="years">
+<button class="btn" onclick="calcEMI()">Calculate EMI</button>
+<div class="result" id="emiResult">Your result will appear here.</div>
+</section>
+
+<!-- WORD COUNTER -->
+<section class="panel" id="word">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Word Counter</h2>
+<textarea id="wordText" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+<div class="result" id="wordResult">Words: 0 | Characters: 0 | Without spaces: 0</div>
+</section>
+
+<!-- CASE CONVERTER -->
+<section class="panel" id="case">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Case Converter</h2>
+<textarea id="caseText" placeholder="Enter your text here..."></textarea>
+<button class="btn" onclick="convertCase('upper')">UPPERCASE</button>
+<button class="btn" onclick="convertCase('lower')">lowercase</button>
+<button class="btn" onclick="convertCase('title')">Title Case</button>
+<button class="btn" onclick="convertCase('sentence')">Sentence case</button>
+<button class="btn secondary" onclick="copyText('caseText')">Copy Text</button>
+</section>
+
+<!-- IMAGE COMPRESSOR -->
+<section class="panel" id="compress">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Image Compressor</h2>
+<label>Select Image</label>
+<input type="file" id="compressFile" accept="image/*">
+<label>Image Quality (10–100%)</label>
+<input type="range" id="quality" min="10" max="100" value="70">
+<div id="qualityValue">70%</div>
+<button class="btn" onclick="compressImage()">Compress Image</button>
+<div class="result" id="compressResult">Choose an image to begin.</div>
+</section>
+
+<!-- IMAGE RESIZER -->
+<section class="panel" id="resize">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Image Resizer</h2>
+<label>Select Image</label>
+<input type="file" id="resizeFile" accept="image/*">
+<label>Width (pixels)</label><input type="number" id="resizeWidth" min="1" max="10000">
+<label>Height (pixels)</label><input type="number" id="resizeHeight" min="1" max="10000">
+<button class="btn" onclick="resizeImage()">Resize Image</button>
+<div class="result" id="resizeResult">Choose an image to begin.</div>
+</section>
+
+<!-- TEXT REPEATER -->
+<section class="panel" id="repeat">
+<button class="btn close" onclick="closeTools()">Close</button>
+<h2>Text Repeater</h2>
+<p>Write any word or sentence and repeat it from 100 to 10,000 times.</p>
+
+<label>Enter Your Text</label>
+<textarea id="repeatText" placeholder="Example: Happy Birthday"></textarea>
+
+<label>Number of Repetitions (100–10,000)</label>
+<input type="number" id="repeatCount" min="100" max="10000" value="100">
+
+<label>Separator</label>
+<select id="repeatSeparator">
+<option value="\n">New Line</option>
+<option value=" ">Space</option>
+<option value=", ">Comma</option>
+</select>
+
+<button class="btn" onclick="repeatText()">Generate Text</button>
+<button class="btn secondary" onclick="copyRepeated()">Copy Result</button>
+<button class="btn secondary" onclick="clearRepeated()">Clear</button>
+
+<div class="result" id="repeatStats">Total repetitions: 0 | Characters: 0</div>
+<textarea id="repeatOutput" placeholder="Your repeated text will appear here..." readonly></textarea>
+</section>
+
 </main>
 
 <footer>
- <b>Aitoolbox</b><br>
- <span id="footerText">Free online tools for everyday tasks.</span><br>
- © <span id="year"></span> Aitoolbox. All rights reserved.
+<h2>Aitoolbox</h2>
+<p>Useful online tools for everyday digital tasks.</p>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</nav>
+
+<p>© 2026 Aitoolbox. All rights reserved.</p>
 </footer>
 
 <script>
-let hindi=false;
-const $=id=>document.getElementById(id);
-function toggleLang(){
- hindi=!hindi;
- document.documentElement.lang=hindi?'hi':'en';
- $('langBtn').textContent=hindi?'English':'हिन्दी';
- $('tag').textContent=hindi?'सरल • उपयोगी • मुफ्त':'SIMPLE • USEFUL • FREE';
- $('heading').innerHTML=hindi?'उपयोगी टूल्स।<br>एक ही जगह।':'Useful tools.<br>All in one place.';
- $('subtitle').textContent=hindi?'रोजमर्रा के कामों के लिए मुफ्त और सरल टूल। अकाउंट की जरूरत नहीं।':'Free and simple online tools for everyday tasks. No account required.';
- $('toolsTitle').textContent=hindi?'उपलब्ध टूल (8)':'Available Tools (8)';
- $('search').placeholder=hindi?'टूल खोजें...':'Search tools...';
- $('footerText').textContent=hindi?'रोजमर्रा के कामों के लिए मुफ्त ऑनलाइन टूल।':'Free online tools for everyday tasks.';
- document.querySelectorAll('[data-en]').forEach(el=>el.textContent=hindi?el.dataset.hi:el.dataset.en);
- searchTools();
+function openTool(id){
+closeTools();
+document.getElementById(id).classList.add('active');
+document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+function closeTools(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+}
+
 function searchTools(){
- let q=$('search').value.toLowerCase().trim(),count=0;
- document.querySelectorAll('.card').forEach(c=>{
-  let show=(c.dataset.key+' '+c.textContent.toLowerCase()).includes(q);
-  c.style.display=show?'':'none';if(show)count++;
- });
- $('empty').style.display=count?'none':'block';
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool-card').forEach(card=>{
+card.style.display=card.dataset.name.includes(q)?'block':'none';
+});
 }
-function openTool(name){
- let c=$('content');$('panel').classList.add('active');
- const title=(en,hi)=>hindi?hi:en;
- if(name==='age')c.innerHTML=`<h2>${title('Age Calculator','उम्र कैलकुलेटर')}</h2><label>${title('Date of birth','जन्मतिथि')}</label><input type="date" id="birth" max="${new Date().toISOString().slice(0,10)}"><button class="action" onclick="calcAge()">${title('Calculate','गणना करें')}</button><div id="result" class="result" hidden></div>`;
- if(name==='percent')c.innerHTML=`<h2>${title('Percentage Calculator','प्रतिशत कैलकुलेटर')}</h2><label>${title('Obtained marks','प्राप्त अंक')}</label><input type="number" id="got" min="0"><label>${title('Total marks','कुल अंक')}</label><input type="number" id="total" min="0"><button class="action" onclick="calcPercent()">${title('Calculate','गणना करें')}</button><div id="result" class="result" hidden></div>`;
- if(name==='gst')c.innerHTML=`<h2>${title('GST Calculator','GST कैलकुलेटर')}</h2><label>${title('Amount before GST (₹)','GST से पहले कीमत (₹)')}</label><input type="number" id="amount" min="0"><label>GST (%)</label><select id="rate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><button class="action" onclick="calcGST()">${title('Calculate','गणना करें')}</button><div id="result" class="result" hidden></div>`;
- if(name==='emi')c.innerHTML=`<h2>${title('EMI Calculator','EMI कैलकुलेटर')}</h2><label>${title('Loan amount (₹)','लोन राशि (₹)')}</label><input type="number" id="loan" min="1"><label>${title('Annual interest rate (%)','वार्षिक ब्याज दर (%)')}</label><input type="number" id="interest" min="0" step="0.01"><label>${title('Duration (years)','अवधि (वर्ष)')}</label><input type="number" id="duration" min="1"><button class="action" onclick="calcEMI()">${title('Calculate EMI','EMI निकालें')}</button><div id="result" class="result" hidden></div><p class="small">${title('Estimate only. Actual lender terms may differ.','यह केवल अनुमान है। वास्तविक लोन की शर्तें अलग हो सकती हैं।')}</p>`;
- if(name==='words')c.innerHTML=`<h2>${title('Word Counter','शब्द गिनने का टूल')}</h2><textarea id="text" rows="7" placeholder="${title('Type or paste text here...','यहाँ टेक्स्ट लिखें या पेस्ट करें...')}" oninput="countText()"></textarea><div id="result" class="result">${title('Words: 0 | Characters: 0','शब्द: 0 | अक्षर: 0')}</div>`;
- if(name==='case')c.innerHTML=`<h2>${title('Case Converter','टेक्स्ट केस कन्वर्टर')}</h2><textarea id="text" rows="6" placeholder="${title('Enter your text...','अपना टेक्स्ट लिखें...')}"></textarea><button class="action" onclick="convertCase('upper')">${title('UPPERCASE','बड़े अक्षर')}</button> <button class="action" onclick="convertCase('lower')">${title('lowercase','छोटे अक्षर')}</button> <button class="action" onclick="convertCase('title')">${title('Title Case','हर शब्द का पहला अक्षर बड़ा')}</button><div id="result" class="result" hidden></div>`;
- if(name==='compress'||name==='resize')c.innerHTML=`<h2>${title(name==='compress'?'Image Compressor':'Image Resizer',name==='compress'?'इमेज कंप्रेसर':'इमेज रिसाइज़र')}</h2><label>${title('Choose an image','फोटो चुनें')}</label><input type="file" id="photo" accept="image/*"><div id="dimensions" ${name==='resize'?'':'hidden'}><label>${title('Width (pixels)','चौड़ाई (पिक्सेल)')}</label><input type="number" id="width" min="1" placeholder="800"><label>${title('Height (pixels)','ऊँचाई (पिक्सेल)')}</label><input type="number" id="height" min="1" placeholder="600"></div><div id="qualityBox" ${name==='compress'?'':'hidden'}><label>${title('Image quality','फोटो क्वालिटी')}</label><input type="range" id="quality" min="20" max="100" value="75"></div><button class="action" onclick="processImage('${name}')">${title('Process Image','फोटो तैयार करें')}</button><div id="result" class="result" hidden></div>`;
- $('panel').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function closeTool(){$('panel').classList.remove('active')}
-function showResult(msg){let r=$('result');r.hidden=false;r.textContent=msg}
+
 function calcAge(){
- let v=$('birth').value;if(!v)return alert(hindi?'जन्मतिथि चुनें':'Select your birth date');
- let b=new Date(v+'T00:00:00'),t=new Date();
- if(b>t)return alert(hindi?'भविष्य की तारीख सही नहीं है':'Future date is invalid');
- let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
- if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
- if(m<0){y--;m+=12}
- showResult(hindi?`उम्र: ${y} साल, ${m} महीने, ${d} दिन`:`Age: ${y} years, ${m} months, ${d} days`);
+let v=document.getElementById('dob').value;
+if(!v){alert('Please select your date of birth.');return;}
+let birth=new Date(v+'T00:00:00');
+let today=new Date();
+if(birth>today){alert('Date of birth cannot be in the future.');return;}
+let years=today.getFullYear()-birth.getFullYear();
+let months=today.getMonth()-birth.getMonth();
+let days=today.getDate()-birth.getDate();
+if(days<0){
+months--;
+days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
 }
-function calcPercent(){
- let a=$('got').value,b=$('total').value;
- if(a===''||b===''||Number(a)<0||Number(b)<=0)return alert('Enter valid numbers');
- showResult((Number(a)/Number(b)*100).toFixed(2)+'%');
+if(months<0){years--;months+=12;}
+document.getElementById('ageResult').textContent=
+'Your Age: '+years+' Years, '+months+' Months, '+days+' Days';
 }
+
+function calcPercentage(){
+let a=Number(document.getElementById('obtained').value);
+let b=Number(document.getElementById('total').value);
+if(!Number.isFinite(a)||!Number.isFinite(b)||b<=0||a<0){alert('Enter valid values.');return;}
+document.getElementById('percentResult').textContent=
+'Percentage: '+(a/b*100).toFixed(2)+'%';
+}
+
 function calcGST(){
- let a=Number($('amount').value),r=Number($('rate').value);
- if($('amount').value===''||a<0)return alert('Enter a valid amount');
- let tax=a*r/100;
- showResult(`${hindi?'GST राशि':'GST amount'}: ₹${tax.toFixed(2)} | ${hindi?'कुल कीमत':'Total price'}: ₹${(a+tax).toFixed(2)}`);
+let amount=Number(document.getElementById('gstAmount').value);
+let rate=Number(document.getElementById('gstRate').value);
+if(!Number.isFinite(amount)||amount<0){alert('Enter a valid amount.');return;}
+let tax=amount*rate/100;
+document.getElementById('gstResult').textContent=
+'Base Amount: ₹'+amount.toFixed(2)+
+'\nGST Amount: ₹'+tax.toFixed(2)+
+'\nTotal Amount: ₹'+(amount+tax).toFixed(2);
 }
+
 function calcEMI(){
- let p=Number($('loan').value),annual=Number($('interest').value),years=Number($('duration').value);
- if(p<=0||annual<0||years<=0||$('loan').value===''||$('interest').value===''||$('duration').value==='')return alert('Enter valid values');
- let n=years*12,r=annual/1200;
- let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
- showResult(`${hindi?'मासिक EMI':'Monthly EMI'}: ₹${emi.toFixed(2)}\n${hindi?'कुल भुगतान':'Total payment'}: ₹${(emi*n).toFixed(2)}\n${hindi?'कुल ब्याज':'Total interest'}: ₹${(emi*n-p).toFixed(2)}`);
+let p=Number(document.getElementById('loan').value);
+let annual=Number(document.getElementById('interest').value);
+let years=Number(document.getElementById('years').value);
+if(!Number.isFinite(p)||!Number.isFinite(annual)||!Number.isFinite(years)||p<=0||annual<0||years<=0){alert('Enter valid loan details.');return;}
+let n=years*12;
+let r=annual/1200;
+let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+let total=emi*n;
+document.getElementById('emiResult').textContent=
+'Monthly EMI: ₹'+emi.toFixed(2)+
+'\nTotal Payment: ₹'+total.toFixed(2)+
+'\nTotal Interest: ₹'+(total-p).toFixed(2);
 }
-function countText(){
- let t=$('text').value,w=t.trim()?t.trim().split(/\s+/u).length:0;
- $('result').textContent=hindi?`शब्द: ${w} | अक्षर: ${t.length} | बिना स्पेस: ${t.replace(/\s/g,'').length}`:`Words: ${w} | Characters: ${t.length} | Without spaces: ${t.replace(/\s/g,'').length}`;
+
+function countWords(){
+let t=document.getElementById('wordText').value;
+let words=t.trim()?t.trim().split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+words+' | Characters: '+t.length+
+' | Without spaces: '+t.replace(/\s/g,'').length;
 }
+
 function convertCase(type){
- let t=$('text').value;
- if(type==='upper')t=t.toUpperCase();
- if(type==='lower')t=t.toLowerCase();
- if(type==='title')t=t.toLowerCase().replace(/\b\p{L}/gu,x=>x.toUpperCase());
- $('result').hidden=false;$('result').textContent=t;
+let el=document.getElementById('caseText');
+let t=el.value;
+if(type==='upper')t=t.toUpperCase();
+if(type==='lower')t=t.toLowerCase();
+if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+if(type==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
+el.value=t;
 }
-async function processImage(mode){
- let file=$('photo').files[0];
- if(!file)return alert(hindi?'पहले फोटो चुनें':'Choose an image first');
- if(!file.type.startsWith('image/'))return alert('Invalid image file');
- try{
-  let url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{
-   let w=img.naturalWidth,h=img.naturalHeight;
-   if(mode==='resize'){
-    let nw=Number($('width').value),nh=Number($('height').value);
-    if(!nw||!nh||nw>10000||nh>10000){URL.revokeObjectURL(url);return alert('Enter dimensions from 1 to 10000');}
-    w=nw;h=nh;
-   }
-   let canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-   canvas.getContext('2d').drawImage(img,0,0,w,h);
-   canvas.toBlob(blob=>{
-    URL.revokeObjectURL(url);
-    if(!blob)return alert('Could not process this image');
-    let out=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=out;a.download=mode==='compress'?'aitoolbox-compressed.jpg':'aitoolbox-resized.jpg';
-    a.textContent=hindi?'तैयार फोटो डाउनलोड करें':'Download processed image';
-    a.style.display='inline-block';a.style.marginTop='12px';
-    let r=$('result');r.hidden=false;r.textContent=`${hindi?'पहले':'Original'}: ${(file.size/1024).toFixed(1)} KB | ${hindi?'बाद में':'New'}: ${(blob.size/1024).toFixed(1)} KB `;
-    r.appendChild(document.createElement('br'));r.appendChild(a);
-    let note=document.createElement('p');note.className='small';note.textContent=hindi?'प्रोसेसिंग आपके ब्राउज़र में हुई।':'Processed in your browser.';r.appendChild(note);
-   },'image/jpeg',mode==='compress'?Number($('quality').value)/100:.92);
-  };
-  img.onerror=()=>{URL.revokeObjectURL(url);alert('Could not read this image')};
-  img.src=url;
- }catch(e){alert('Image processing failed')}
+
+function copyText(id){
+let text=document.getElementById(id).value;
+if(!text){alert('There is no text to copy.');return;}
+navigator.clipboard.writeText(text).then(()=>alert('Text copied!')).catch(()=>alert('Copy is not supported in this browser.'));
 }
-$('year').textContent=new Date().getFullYear();
+
+document.getElementById('quality').addEventListener('input',function(){
+document.getElementById('qualityValue').textContent=this.value+'%';
+});
+
+function loadImage(file,callback){
+if(!file||!file.type.startsWith('image/')){alert('Please select a valid image.');return;}
+let url=URL.createObjectURL(file);
+let img=new Image();
+img.onload=()=>callback(img,url);
+img.onerror=()=>{URL.revokeObjectURL(url);alert('Unable to open this image.');};
+img.src=url;
+}
+
+function downloadCanvas(canvas,name,type,quality){
+canvas.toBlob(blob=>{
+if(!blob){alert('Image processing failed.');return;}
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+},type,quality);
+}
+
+function compressImage(){
+let file=document.getElementById('compressFile').files[0];
+if(!file){alert('Select an image first.');return;}
+let q=Number(document.getElementById('quality').value)/100;
+loadImage(file,(img,url)=>{
+let canvas=document.createElement('canvas');
+canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+canvas.getContext('2d').drawImage(img,0,0);
+canvas.toBlob(blob=>{
+if(!blob){alert('Compression failed.');URL.revokeObjectURL(url);return;}
+let oldSize=file.size;
+let newSize=blob.size;
+let link=document.createElement('a');
+let outURL=URL.createObjectURL(blob);
+link.href=outURL;
+link.download='compressed-'+file.name.replace(/\.[^.]+$/,'')+'.jpg';
+link.textContent='Download Compressed Image';
+link.className='btn';
+let result=document.getElementById('compressResult');
+result.textContent='Original size: '+(oldSize/1024).toFixed(2)+' KB | Compressed size: '+(newSize/1024).toFixed(2)+' KB | ';
+result.appendChild(link);
+URL.revokeObjectURL(url);
+},'image/jpeg',q);
+});
+}
+
+function resizeImage(){
+let file=document.getElementById('resizeFile').files[0];
+let w=Number(document.getElementById('resizeWidth').value);
+let h=Number(document.getElementById('resizeHeight').value);
+if(!file){alert('Select an image first.');return;}
+if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>10000||h>10000){alert('Enter width and height between 1 and 10,000 pixels.');return;}
+loadImage(file,(img,url)=>{
+let canvas=document.createElement('canvas');
+canvas.width=w;canvas.height=h;
+canvas.getContext('2d').drawImage(img,0,0,w,h);
+let result=document.getElementById('resizeResult');
+result.textContent='Resized image: '+w+' × '+h+' pixels. ';
+let link=document.createElement('a');
+link.className='btn';
+link.textContent='Download Resized Image';
+canvas.toBlob(blob=>{
+if(!blob){alert('Resizing failed.');URL.revokeObjectURL(url);return;}
+let outURL=URL.createObjectURL(blob);
+link.href=outURL;
+link.download='resized-'+file.name.replace(/\.[^.]+$/,'')+'.jpg';
+result.appendChild(link);
+URL.revokeObjectURL(url);
+},'image/jpeg',0.92);
+});
+}
+
+function repeatText(){
+let text=document.getElementById('repeatText').value;
+let count=Number(document.getElementById('repeatCount').value);
+let separator=document.getElementById('repeatSeparator').value;
+if(!text.trim()){alert('Please enter some text.');return;}
+if(!Number.isInteger(count)||count<100||count>10000){alert('Please enter a whole number between 100 and 10,000.');return;}
+let output=Array(count).fill(text).join(separator);
+document.getElementById('repeatOutput').value=output;
+document.getElementById('repeatStats').textContent=
+'Total repetitions: '+count+
+' | Characters: '+output.length+
+' | Characters without spaces: '+output.replace(/\s/g,'').length;
+}
+
+function copyRepeated(){
+let el=document.getElementById('repeatOutput');
+if(!el.value){alert('Generate text first.');return;}
+el.select();
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(el.value).then(()=>alert('Repeated text copied!')).catch(()=>alert('Please select and copy the text manually.'));
+}else{
+try{document.execCommand('copy');alert('Repeated text copied!');}
+catch(e){alert('Please select and copy the text manually.');}
+}
+}
+
+function clearRepeated(){
+document.getElementById('repeatText').value='';
+document.getElementById('repeatCount').value=100;
+document.getElementById('repeatOutput').value='';
+document.getElementById('repeatStats').textContent='Total repetitions: 0 | Characters: 0';
+}
 </script>
+
 </body>
 </html>
